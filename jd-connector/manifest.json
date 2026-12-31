@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "倒货记 · 京东订单同步助手",
+  "version": "0.6.1",
+  "description": "在倒货记内扫码添加多个京东账号并批量同步本人订单，登录态只保存在本机浏览器。",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "京东订单同步助手"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "alarms",
+    "cookies",
+    "declarativeNetRequest",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.jd.com/*",
+    "https://order.jd.com/*",
+    "https://details.jd.com/*",
+    "https://details.yiyaojd.com/*",
+    "https://myjd.jd.com/*",
+    "https://afs.jd.com/*",
+    "https://rps.fm.jd.com/*",
+    "https://api.m.jd.com/*",
+    "https://orderop.jd.com/*",
+    "https://sitepp-fm.jd.com/*",
+    "https://rps-fm.jd.com/*",
+    "https://passport.jd.com/*",
+    "https://qr.m.jd.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://order.jd.com/center/list.action*"
+      ],
+      "js": [
+        "jd-order-core.js",
+        "jd-sync-plan.js",
+        "rendered-exporter.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://passport.jd.com/*"
+      ],
+      "js": [
+        "jd-login-core.js",
+        "login-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "dashboard-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

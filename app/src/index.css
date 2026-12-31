@@ -1,0 +1,96 @@
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primitive → semantic → component color tokens. */
+    --primitive-canvas: 0.969 0.008 125;
+    --primitive-surface: 0.985 0.005 125;
+    --primitive-ink: 0.255 0.025 155;
+    --primitive-muted: 0.56 0.018 150;
+    --primitive-border: 0.895 0.012 135;
+    --primitive-accent: 0.672 0.176 37;
+    --primitive-accent-ink: 0.985 0.005 80;
+    --primitive-success: 0.48 0.085 155;
+
+    --background: var(--primitive-canvas);
+    --foreground: var(--primitive-ink);
+    --card: var(--primitive-surface);
+    --card-foreground: var(--primitive-ink);
+    --popover: var(--primitive-surface);
+    --popover-foreground: var(--primitive-ink);
+    --primary: var(--primitive-accent);
+    --primary-foreground: var(--primitive-accent-ink);
+    --secondary: 0.94 0.012 140;
+    --secondary-foreground: var(--primitive-ink);
+    --muted: 0.94 0.01 140;
+    --muted-foreground: var(--primitive-muted);
+    --accent: 0.94 0.014 145;
+    --accent-foreground: var(--primitive-ink);
+    --destructive: 0.56 0.19 29;
+    --destructive-foreground: var(--primitive-accent-ink);
+    --border: var(--primitive-border);
+    --input: var(--primitive-border);
+    --ring: var(--primitive-accent);
+    --sidebar-background: 0.24 0.025 155;
+    --sidebar-foreground: 0.94 0.012 140;
+    --sidebar-primary: var(--primitive-accent);
+    --sidebar-primary-foreground: var(--primitive-accent-ink);
+    --sidebar-accent: 0.31 0.026 155;
+    --sidebar-accent-foreground: 0.96 0.01 140;
+    --sidebar-border: 0.36 0.02 155;
+    --sidebar-ring: var(--primitive-accent);
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+    background: oklch(var(--background));
+  }
+
+  body {
+    @apply m-0 bg-background text-foreground;
+    min-width: 320px;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+  }
+
+  button, a, select, input[type='checkbox'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: oklch(0.84 0.07 45);
+    color: oklch(var(--primitive-ink));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Manrope', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Local test / browser profiles (may contain login cookies)
+.verification/
+app/daoGouGo.tmp-*
+
+# Exported personal order data
+jd-orders-*.csv
+jd-orders-*.jsonl
+*.crx
+
+# Local backups and environment files
+.local-git-backup/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
